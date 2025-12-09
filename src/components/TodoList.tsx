@@ -1,5 +1,6 @@
 import React from 'react'
 import type { Todo } from '../model'
+import SingleTodo from './SingleTodo';
 
 interface Props {
     todos: Todo[];
@@ -10,7 +11,7 @@ const TodoList: React.FC<Props> = ({todos, setTodos} ) => {
   return (
     <div className='flex justify-evenly w-[90%] flex-wrap'>
       {todos.map(todo => (
-        <li>{todo.todo}</li>
+        <SingleTodo todo = {todo} key = {todo.id} todos = {todos} setTodos = {setTodos} />
       ))}
     </div>
   )
